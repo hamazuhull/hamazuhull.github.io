@@ -1,7 +1,7 @@
 :root {
   --font-family: 'Noto Sans JP', sans-serif;
-  --background-color: #f5f5f5;
-  --text-color: #333;
+  --main-background-color: #f5f5f5;
+  --main-text-color: #030303;
   --brown0: #342f2e;
   --brown1: #4a4341;
   --brown2: #5f5654;
@@ -31,9 +31,9 @@
 }
 body {
   font-family: var(--font-family);
-  background-color: var(--background-color);
+  background-color: var(--main-background-color);
   margin: 0;
-  padding: 20px;
+  padding: 0;
 }
 
 .parallelogram {
@@ -50,7 +50,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--background-color, #ffffff);
+  background: var(--background-color, --main-background-color);
   clip-path: polygon(0 var(--slope), 100% 0, 100% calc(100% - var(--slope)), 0 100%);
   pointer-events: none;
 }
@@ -69,6 +69,66 @@ body {
   .parallelogram::before {
     clip-path: polygon(0 var(--slope), 100% 0, 100% calc(100% - var(--slope)), 0 100%);
   }
+}
+
+.parallelogram-zero {
+  position: relative;
+  padding: 32px 20px 32px 20px;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.parallelogram-zero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--background-color, --main-background-color);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.parallelogram-zero>* {
+  position: relative;
+  z-index: 1;
+}
+
+.parallelogram-zero-top {
+  position: relative;
+  padding: 0px 20px 32px 20px;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.parallelogram-zero-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--background-color, --main-background-color);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.parallelogram-zero-top>* {
+  position: relative;
+  z-index: 1;
+}
+
+.parallelogram-zero-bottom {
+  position: relative;
+  padding: 32px 20px 0px 20px;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.parallelogram-zero-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--background-color, --main-background-color);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.parallelogram-zero-bottom>* {
+  position: relative;
+  z-index: 1;
 }
 
 @property --cqw-fixed {
@@ -97,6 +157,43 @@ body {
   -webkit-mask-size: 200% 100%;
 }
 
+.footprint-zero {
+  position: relative;
+  top: calc(-1 * (32px + 128px * 0.5));
+  height:128px;
+  margin: 0px -20px;
+  padding: 0px;
+  margin-bottom: -128px;
+  /*background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23fff0f0' d='M 24,8 L 40,24 L 24,40 L 8,24 Z'/%3E%3C/svg%3E");*/
+  background-image: url(footprint_plain.svg);
+  background-repeat: round no-repeat;
+  background-size: 128px 128px;
+  /* グラデーションでマスクを設定（黒＝表示、透明＝非表示） */
+  mask-image: linear-gradient(to right, rgba(0,0,0,1) 51%, rgba(0,0,0,0) 55%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 51%, rgba(0,0,0,0) 55%);
+  mask-size: 200% 100%;
+  -webkit-mask-size: 200% 100%;
+}
+
+.footprint-zero-bottom {
+  position: relative;
+  top: calc(-1 * (32px));
+  height:128px;
+  margin: 0px -20px;
+  padding: 0px;
+  margin-bottom: -128px;
+  /*background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23fff0f0' d='M 24,8 L 40,24 L 24,40 L 8,24 Z'/%3E%3C/svg%3E");*/
+  background-image: url(footprint_plain.svg);
+  background-repeat: round no-repeat;
+  background-size: 128px 128px;
+  /* グラデーションでマスクを設定（黒＝表示、透明＝非表示） */
+  mask-image: linear-gradient(to right, rgba(0,0,0,1) 51%, rgba(0,0,0,0) 55%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 51%, rgba(0,0,0,0) 55%);
+  mask-size: 200% 100%;
+  -webkit-mask-size: 200% 100%;
+}
+
+
 @keyframes reveal-in {
   from {
     mask-position: 100% 0%;
@@ -115,11 +212,48 @@ body {
     /* Link the animation to the element's visibility in the viewport */
     animation-timeline: view();
   }
+  .footprint-zero {
+    /* Attach the animation */
+    animation: reveal-in linear both;
+    /* Link the animation to the element's visibility in the viewport */
+    animation-timeline: view();
+  }
+  .footprint-zero-bottom {
+    /* Attach the animation */
+    animation: reveal-in linear both;
+    /* Link the animation to the element's visibility in the viewport */
+    animation-timeline: view();
+  }
 }
 
 a:link, a:visited {
-  color: var(--text-color);
-  text-decoration: none;
+  color: var(--teal0);
+  text-decoration: underline;
+}
+a:link:hover, a:visited:hover {
+  color: var(--green0);
+  text-decoration: underline;
+}
+
+.center-image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+.column-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.column {
+  flex: 1;
+  padding: 0px;
 }
 
 .navlist {
@@ -127,7 +261,7 @@ a:link, a:visited {
   display: flex;
   justify-content: flex-start;
   gap: 20px;
-  padding: 0;
+  padding: 0px;
 }
 
 @media (max-width: 480px) {
@@ -136,6 +270,23 @@ a:link, a:visited {
     align-items: center;
     gap: 20px;
   }
+}
+
+nav {
+  background-color: var(--teal2);
+  color: var(--main-text-color);
+  padding: 20px;
+  margin: 0px;
+}
+
+ul.navlist {
+  padding: 0px;
+  margin: 0px;
+}
+
+footer {
+  background-color: var(--teal2);
+  color: var(--main-text-color);
 }
 
 .footer-main {
