@@ -273,7 +273,7 @@ a:link:hover, a:visited:hover {
 }
 
 nav {
-  background-color: var(--teal2);
+  background-color: var(--teal3);
   color: var(--main-text-color);
   padding: 20px;
   margin: 0px;
@@ -285,7 +285,7 @@ ul.navlist {
 }
 
 footer {
-  background-color: var(--teal2);
+  background-color: var(--teal3);
   color: var(--main-text-color);
 }
 
